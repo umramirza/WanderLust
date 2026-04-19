@@ -169,9 +169,9 @@ const sessionOptions={
 }
 
 //Root
-// app.get("/",(req,res)=>{
-//     res.send("root path working")
-// })
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 
 app.use(session(sessionOptions));
 app.use(flash());
