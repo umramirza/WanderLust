@@ -1,0 +1,23 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+    <h2>Search Results</h2>
+
+<% if(listings.length > 0){ %>
+  <div class="row">
+    <% listings.forEach(listing => { %>
+      <div class="col-md-4">
+        <div class="card mb-3 listing-card">
+          <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 20rem">
+          <div class="card-body">
+            <h5 class="card-title"><%= listing.title %></h5>
+            <p class="card-text">₹<%= listing.price %> - <%= listing.country %></p>
+            <a href="/listings/<%= listing._id %>" class="btn add-btn btn-danger ">View</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } else { %>
+  <p>No listings found!</p>
+<% } %>
+</body>
